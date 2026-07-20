@@ -98,6 +98,16 @@ Then open **http://127.0.0.1:8000/** in your browser.
 **Gokul B**
 [LinkedIn](https://www.linkedin.com/in/gokul-b-8aa694406)
 
+## License
+
+This project is licensed under the **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)** license — see the [LICENSE](LICENSE) file for details.
+
+You are free to use, share, and adapt this work (including commercially), **provided you give appropriate credit** to Gokul B and link back to this project.
+
+> Suggested attribution: *"UHN CareSphere" by Gokul B ([LinkedIn](https://www.linkedin.com/in/gokul-b-8aa694406)), licensed under CC BY 4.0.*
+
+Third-party assets bundled with this project (Bootstrap, KaiAdmin, Font Awesome, etc.) remain under their own respective licenses.
+
 ---
 
 *This project was built for learning purposes. `DEBUG` is enabled and the secret key is a development key — configure these properly before any production deployment.*
