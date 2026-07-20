@@ -1,0 +1,18 @@
+{% extends 'usersubheader.html' %}
+{% block content %}
+<center>
+    <h2>PRESCRIPTION DELETE</h2>
+  <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">DELETE</button>
+    </form>
+    </center>
+    <script>
+        window.addEventListener("pageshow", function(event) {
+            if (event.persisted) {
+                window.location.reload();  // back button ഉപയോഗിച്ചാൽ page refresh ചെയ്യും
+            }
+        });
+        </script>
+{% endblock %}

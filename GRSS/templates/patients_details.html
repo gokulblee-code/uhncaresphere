@@ -1,0 +1,28 @@
+{% extends 'hospitalsubheader.html' %}
+{% block content %}
+<!-- <h3>Patient: {{ user.name }} ({{ user.uhn_id }})</h3> -->
+<table id="basic-datatables" class="display table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Appointment ID</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor Name</th>
+            <th>Prescription</th>
+            <th>Sender Hospital</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.id }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time }}</td>
+            <td>{{ appointment.doctor_id.Name }}</td>
+            <td>{{ appointment.prescription }}</td>
+            <td>{{ receiver_hospital.hospital_name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

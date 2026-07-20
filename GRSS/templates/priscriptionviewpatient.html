@@ -1,0 +1,82 @@
+{% extends 'usersubheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prescription List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td[colspan] {
+            font-style: italic;
+            color: #7f8c8d;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h2>Prescription Records</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Doctor Name</th>
+                <th>Prescription</th>
+                <th>Current Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in prescriptionview %}
+            <tr>
+                <td>{{ appointment.id }}</td>
+                <td>{{ appointment.doctor_id.Name }}</td>
+                <td>{{ appointment.prescription }}</td>
+                <td>{{ appointment.current_date|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No prescriptions found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock %}

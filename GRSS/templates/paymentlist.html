@@ -1,0 +1,35 @@
+{% extends 'usersubheader.html' %}
+{% block content %}
+<table id="basic-datatables" class="display table table-striped table-hover"  >  
+    <thead>
+        <tr>
+            <th>user name </th>
+            <th> doctor name </th>
+            <th>date</th>
+            <th>time</th>
+            <th>current date</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for appointment in  Payment %}
+        <tr>
+            <td>{{ appointment.user_id.name }}</td>
+            <td>{{ appointment.doctor_id.Name }}</td>
+            <td>{{ appointment.date}}</td>
+            <td>{{ appointment.time}}</td>
+            <td>{{ appointment.current_date  }}</td>
+            <td>
+            {% if appointment.payment_status == 2 %}
+        Canceled
+    {% else %}
+             <a href="{% url 'paymentcancel' appointment.id %}">cancel
+   {% endif %}
+             </td>
+ 
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'admin_header.html' %}
+{% block content %}
+
+<table id="basic-datatables" class="display table table-striped table-hover"  >  
+    <thead>
+        <tr>
+            <th>HOSPITAL_NAME</th>
+            <th>Address</th>
+            <th>STATE</th>
+            <th>District</th>
+            <th>city</th>
+            <th>contact</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for Hospital in hospital %}
+        <tr>
+            <td>{{ Hospital.hospital_name }}</td>
+            <td>{{ Hospital.address }}</td>
+            <td>{{ Hospital.state }}</td>
+            <td>{{ Hospital.district  }}</td>
+            <td>{{ Hospital.city }}</td>
+            <td>{{ Hospital.contact  }}</td>
+            </tr>
+
+            {% endfor %}
+    </table>
+</body>
+</html>
+{% endblock %}

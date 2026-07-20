@@ -1,0 +1,38 @@
+{% extends 'hospitalsubheader.html' %}
+{% block content %}
+<div class="container mt-4">
+    <!-- <h3 class="mb-4">Patient Appointments</h3> -->
+    <div class="table-responsive">
+        <table id="basic-datatables" class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Receiver Hospital</th>
+                    <th>Current Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.user_id.uhn_id }}</td>
+                    <td>{{ appointment.user_id.name }}</td>
+                    <td>{{ appointment.receiver_hospital }}</td>
+                    <td>{{ appointment.current_date }}</td>
+                    {% if appointment.cancel_status == 1 %}
+                    <td>
+                        <span>Cancelled</span>
+                        </td>
+                    {% else %}
+                    <td>
+                        <a href="{% url 'transfercancel'  appointment.id %}" class="btn btn-sm btn-danger">Cancel</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

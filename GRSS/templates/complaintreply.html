@@ -1,0 +1,12 @@
+{% extends 'admin_header.html' %}
+{% block content %}
+
+<center>
+    <h2>REPLY</h2>
+     <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">POST</button>
+    </form>
+    </center>
+{% endblock %}

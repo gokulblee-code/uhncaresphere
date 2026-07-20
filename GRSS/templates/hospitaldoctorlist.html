@@ -1,0 +1,99 @@
+{% extends 'hospitalsubheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #34495e;
+            color: #ecf0f1;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            background-color: #27ae60;
+            color: white;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+    <h2>Available Doctors</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Hospital</th>
+                <th>Experience</th>
+                <th>Qualification</th>
+                <th>Contact</th>
+                <th>consultation fees</th>
+                <th>Appointment</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.Name }}</td>
+                <td>{{ doctor.Specialization }}</td>
+                <td>{{ doctor.Hospitals }}</td>
+                <td>{{ doctor.Experience }}</td>
+                <td>{{ doctor.Qualification }}</td>
+                <td>{{ doctor.Contact }}</td>
+                <td>{{ doctor.consult_fee}}</td>
+                {% if doctor.is_booked %}
+                <td>already booked</td>
+            {% else %}
+                <td>
+                    <a href="{% url 'appointment' doctor.id %}" class="btn">Book</a>
+                </td>
+            {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'usersubheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Search</title>
+</head>
+
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        form input[type="text"] {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        form input[type="submit"] {
+            padding: 8px 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        thead {
+            background: #2c3e50;
+            color: white;
+        }
+     
+
+</style>
+<body>
+    <center>
+    <h2>Hospital Search</h2>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Search hospital..." value="{{ query }}">
+        <input type="submit" value="Search">
+    </form>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Hospital Name</th>
+                <th>District</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>Doctor list</th>
+                
+                
+          </tr>
+        </thead>
+        <body>
+            
+            {% for Hospital in hospital %}
+                <tr>
+                    <td>{{ Hospital.hospital_name  }}</td>
+                    <td>{{ Hospital.district }}</td>
+                    <td>{{ Hospital.city }}</td>
+                    <td>{{ Hospital.contact }}</td>
+                    <td><li><a href="{% url 'hospitaldoctorlist' Hospital.id %}" class="btn btn-warning">doctors</a></li></td>
+                     
+                   
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No Hospital Found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </center>
+</body>
+</html>
+{% endblock %}

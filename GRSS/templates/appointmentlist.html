@@ -1,0 +1,121 @@
+{% extends 'hospitalsubheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .table-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        thead {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* a {
+            text-decoration: none;
+            padding: 6px 12px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        } */
+
+        /* a:hover {
+            background-color: #2c80b4;
+        } */
+
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                background: #fff;
+                border-radius: 5px;
+                padding: 10px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            td {
+                padding: 10px;
+                text-align: right;
+                position: relative;
+            }
+
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                width: 50%;
+                text-align: left;
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <h2>Patient List</h2>
+        <table id="basic-datatables" class="display table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Transfer</th>
+                    <th>Prev History</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in patients %}
+                <tr>
+                    <td data-label="Patient ID">{{ appointment.uhn_id }}</td>
+                    <td data-label="Patient Name">{{ appointment.name }}</td>
+                    <td data-label="Transfer">
+                        <a href="{% url 'transfer_patient' selected_hospital.id appointment.id %}"class="btn btn-success">Transfer</a>
+                    </td>
+                    <td data-label="Prev History">
+                        <a href="{% url 'Patientdetails' selected_hospital.id appointment.id %}"class="btn btn-success">Prev history</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'doctorsubheader.html' %}
+{% block content %}
+
+<table id="basic-datatables" class="display table table-striped table-hover"  >  
+    <thead>
+        <tr>
+           
+            <th>Patient name </th>
+            <th>date</th>
+            <th>time</th>
+             <th>current date </th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for appointment in appointment %}
+        <tr>
+            <td>{{ appointment.user_id.name}}</td>
+            <td>{{ appointment.date}}</td>
+            <td>{{ appointment.time }}</td>
+            <td>{{ appointment.current_date }}</td>
+<td>
+    {% if appointment.prescription %}
+        Prescription added successfully
+    {% else %}
+        <a href="{% url 'addprescription' appointment.id %}" class="btn btn-success">Add Prescription</a>
+    {% endif %}
+</td>        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock %}

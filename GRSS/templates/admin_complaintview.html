@@ -1,0 +1,25 @@
+{% extends 'admin_header.html' %}
+{% block content %}
+
+<table id="basic-datatables" class="display table table-striped table-hover"  >  
+    <thead>
+ <tr>
+                <th>NAME</th>
+                <th>CURRENT DATE</th>
+                <th>COMPLAINT</th>
+</tr>
+             </thead>
+        <tbody>
+{% for user in complaint %}
+<tr>
+    <td>{{user.user_id.name}}</td>
+    <td>{{user.current_date}}</td>
+    <td>{{user.complaint}}</td>
+     <td><a href="{% url 'complaintreply' user.id %}">REPLY</a></td>
+</tr>
+    {% endfor %}
+</table>
+  </tbody>
+
+{% endblock %}
+

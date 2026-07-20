@@ -1,0 +1,478 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+    
+<!-- Mirrored from htmldemo.zcubethemes.com/mecare/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 May 2025 06:57:11 GMT -->
+<head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>UHN-CARESPHERE – Hospital and Health HTML Template </title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="shortcut icon" type="image/x-icon" href="{% static 'User/img/favicon.ico' %}">
+        <!-- Place favicon.ico in the root Internist, General Practitonery -->
+
+		<!-- CSS here -->
+        <link rel="stylesheet" href="{% static 'User/css/bootstrap.min.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/animate.min.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/magnific-popup.css' %}">
+        <link rel="stylesheet" href="{% static 'User/fontawesome/css/all.min.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/dripicons.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/slick.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/default.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/meanmenu.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'User/css/responsive.css' %}">
+    </head>
+    <body>
+        <!-- header -->
+        <header class="header-area">  
+			<div class="header-top second-header d-none d-md-block">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-3 col-md-3 d-none d-lg-block">
+                        </div>                       
+                        <div class="col-lg-4 col-md-8 d-none  d-md-block">
+                            <div class="header-cta">
+                                <ul>                                   
+                                    <li>
+                                        <i class="icon dripicons-mail"></i>
+                                        <span>UHN-CARESPHERE@gmail.com</span>
+                                    </li>
+                                     <li>
+                                        <i class="icon dripicons-phone"></i>
+                                        <span>+9113456897</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                         <div class="col-lg-5 col-md-3 d-none d-lg-block">
+                             <div class="header-social text-right">
+                            <span>
+                                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>                               
+                               </span>                    
+                               <!--  /social media icon redux -->                               
+                        </div>
+                        </div>
+                         
+                    </div>
+                </div>
+            </div>		
+            <div id="header-sticky" class="menu-area">
+                <div class="container">
+                    <div class="second-menu">
+                        <div class="row align-items-center">
+                            <div class="col-xl-2 col-lg-2">
+                                <div class="logo">
+                                    <a href="{% url 'userhome' %}"><img src="{% static 'User/img/logo/logo.png' %}" alt="logo"></a>
+                                </div>
+                            </div>
+                            <div class="col-xl-8 col-lg-8">                               
+                                <div class="main-menu text-right pr-15">
+                                    <nav id="mobile-menu">
+                                        <ul>
+                                            <li class="has-sub">
+												<a href="{% url 'userhome' %}">Home</a>
+												
+											</li>                                                                                    
+											 <li><a href="{% url 'user_profile' %}">PROFILE</a></li>
+
+
+
+                                            <li><a href="{% url 'userhospitalsearch' %}"> HOSPITAL SEARCH </a></li>
+                                             <li><a href="{% url 'priscriptionviewpatient' %}">My PRESCRIPTION</a></li>
+
+
+
+                                             <li class="has-sub"><a href="#">COMPLAINTS</a>
+												<ul>													
+													<li><a href="{% url 'complaint' %}">COMPLAINT</a></li>
+                                               <li><a href="{% url 'complaintview' %}">VIEW COMPLAINT</a></li>
+                                                    
+												</ul>
+											</li>
+                                              
+
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>    
+                             <div class="col-xl-2 col-lg-2 d-none d-lg-block">
+
+                                 <a href="{% url 'logout' %}" class="top-btn">LOGOUT<i class="fas fa-chevron-right"></i></a>
+                                 
+                            </div>
+                             <div class="col-12">
+                            <div class="mobile-menu"></div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- header-end -->
+        <!-- main-area -->
+        <main>
+            <!-- slider-area -->
+            <section id="home" class="slider-area fix p-relative">
+               
+                <div class="slider-active2">
+				<div class="single-slider slider-bg d-flex align-items-center" style="background-image:url('{% static "User/img/an-bg/header-bg.png" %}')">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <div class="slider-content s-slider-content text-left">
+                                        <h2 data-animation="fadeInUp" data-delay=".4s">Secure data today, healthier tomorrows <span> UHN-CARESPHERE</span></h2>
+                                        <p data-animation="fadeInUp" data-delay=".6s">"UHN Caresphere: Safeguarding patient health data to empower seamless, secure, and smarter healthcare decisions.".</p>
+                                        <div class="slider-btn mt-25">                                          
+                                            <a href="#" class="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">Learn More <i class="fas fa-chevron-right"></i></a>					
+                                        </div>
+                                    </div>
+                                </div>
+								<div class="col-lg-6">
+									<img src="{% static 'User/img/bg/header-img.png' %}" alt="header-img" class="header-img"/>
+								</div>
+                            </div>
+                        </div>
+                    </div>
+               
+                    </div>                    
+               
+               
+            </section>
+           
+            
+            
+			<!-- about-area -->
+            <section id="about" class="about-area about-p pt-65 pb-80 p-relative" style="background-image:url('{% static "User/img/an-bg/an-bg03.png" %}')"; background-size: contain; background-repeat: no-repeat;background-position: center center;">
+                <div class="container">
+                    <div class="row align-items-center">					
+                      <div class="col-lg-6 col-md-12 col-sm-12">
+                            <div class="s-about-img p-relative">
+                                <img src="{% static 'User/img/bg/illlustration.png' %}" alt="img">
+                                
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-12 col-sm-12">
+                            <div class="about-content s-about-content pl-30">
+                                <div class="section-title mb-20">
+                                    <span>About Us</span>
+                                    <h2>Powering Smarter Healthcare Through Secure Data Innovation</h2>                                  
+                                </div>
+                                <p>At UHN Caresphere, we're revolutionizing patient care with our cutting-edge health data management platform. Our secure, centralized database bridges the gap between patients and providers by delivering accurate, real-time health information when and where it's needed most.</p>
+                                
+                                <ul>
+                                        <li>
+                                            <div class="icon"><i class="fas fa-chevron-right"></i></div> 
+                                            <div class="text">Protect sensitive patient data with end-to-end encryption.
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="icon"><i class="fas fa-chevron-right"></i></div> 
+                                            <div class="text">Empower better clinical decisions through organized, accessible records.
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="icon"><i class="fas fa-chevron-right"></i></div> 
+                                            <div class="text">Connect healthcare teams with comprehensive patient histories.
+                                            </div>
+                                        </li>
+                                    <div></div>
+                                </ul>
+                               
+                               <div class="slider-btn mt-30">                                          
+                                            <a href="#" class="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">Read More <i class="fas fa-chevron-right"></i></a>					
+                                        </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+            <!-- about-area-end -->
+           
+            <!-- department-area -->
+            <section class="department-area cta-bg pb-70 mt-10 fix" style="background-image:url('{% static "User/img/an-bg/an-bg05.png" %}'); background-size: contain;">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <div class="section-title mb-50  " >
+                                <span>OUR OPTION </span>
+                                <h2>We Take Care Of Your Life IN SPHERICALLY ON DIGITAL WORLD </h2>
+                            </div>
+                            <ul>
+                                        <li>
+                                            <div class="icon">
+                                                <div><img src="{% static 'User/img/icon/de-icon01.png' %}" alt="de-icon"></div></div> 
+                                            <a href="departments-detail.html" class="text">
+                                                <h3>Admin</h3>
+                                               DOCTOR and HOSPITAL are approved and rejected according the validation and verification with respective authorities 
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <div class="icon">
+                                                <div><img src="{% static 'User/img/icon/de-icon02.png' %}" alt="de-icon"></div></div> 
+                                             <a href="departments-detail.html" class="text">
+                                                <h3>Patients/User</h3>
+                                                Your health and data is our priority. We ensure that your data is safe and secure with us,and we will monitor the prescription and update the drug usage  
+                                            </a>
+                                        </li>
+                                        <li>
+                                             <div class="icon">
+                                                <div><img src="{% static 'User/img/icon/de-icon03.png' %}" alt="de-icon"></div></div> 
+                                            <a href="departments-detail.html" class="text">
+                                                <h3>Doctor</h3>
+                                                The doctor and the approved authorities by doctors can on edit ur  prescription details ,and we will monitor the prescription and update the drug usage
+                                            </a>
+                                        </li>    
+                                        <li>
+                                             <div class="icon">
+                                                <div><img src="{% static 'User/img/icon/de-icon03.png' %}" alt="de-icon"></div></div> 
+                                            <a href="departments-detail.html" class="text">
+                                                <h3>Hospital</h3>
+                                                The Hospital and the approved authorities by Hospital can on edit ur  Medical history  ,and we will ensure that your data is safe and secure with us
+                                            </a>
+                                        </li>     
+                                        <li>
+                                             <div class="icon">
+                                                <div><img src="{% static 'User/img/icon/de-icon03.png' %}" alt="de-icon"></div></div> 
+                                            <a href="departments-detail.html" class="text">
+                                                <h3>GOVT authoristes </h3>
+                                                The GOVT authorities and the approved authorities by GOVT can acess user drug usage sagittis for removing illegal  usage of drugs    ,and we will ensure that your data is safe and secure with us
+                                            </a>
+                                        </li>                    
+                                </ul>
+                                             
+                        </div>
+					    <div class="col-lg-6">
+                            <div class="s-d-img p-relative">
+                                <img src="{% static 'User/img/bg/de-illustration.png' %}" alt="img">
+                                
+                            </div>
+                                             
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- department-area-end -->			           
+           <!-- DETAILED REVIEW  -->
+            <section id="pricing" class="pricing-area pb-70" style="background-image: url('{% static "User/img/an-bg/an-bg08.png" %}');background-position: center; background-repeat: no-repeat;" >
+                <div class="container">  
+                    
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="section-title center-align mb-60 text-center">
+                                <span>UHN-CARESPHERE</span>
+                                <h2>Properties</h2>
+                               <p>The UHN-CARESPHERE is an innovative web-based application designed to revolutionize patient health record management through a centralized database system..</p>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-lg-4 col-md-12">
+                            <div class="pricing-box text-center mb-60" >
+                                <div class="pricing-head">                                  
+                                    <h4>USER MODULE</h4>
+                                    <div class="price-count mb-30">
+                                       <h2>Properties</h2>
+                                    </div>
+                                    <img src="{% static 'User/img/icon/pr-icon01.png' %}" alt="pricon">
+                                </div>
+                                <div class="pricing-body mb-40 text-left">
+                                    <p>THE USER CAN REGISTER ,VIEW , MAKE APPOINTMEN</p>
+									<ul>
+										<li>APPOINTMENT</li>
+										<li>PAYMENT</li>
+										<li>CAN SELECT THE HOSPITAL</li>
+										<li>VIEW THE DOCTOR AND CAN VIEW THE PRESCRIBTION</li>
+									</ul>
+                                </div>
+                                <div class="pricing-btn">
+                                    <a href="#" class="btn">UHN-CARESPHERE  <i class="fas fa-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-12">
+                            <div class="pricing-box active text-center mb-60" >
+                                <div class="pricing-head">                                  
+                                    <h4>HOSPITAL MODULE</h4>
+                                    <div class="price-count mb-30">
+                                       <h2>Properties</h2>
+                                    </div>
+                                    <img src="{% static 'User/img/icon/pr-icon02.png' %}" alt="pricon">
+                                </div>
+                                <div class="pricing-body mb-40 text-left">
+                                    <p>>Hospital can perform major activaty like hospital patient history and transfe.</p>
+									<ul>
+										<li>TRANSFER</li>
+										<li>DOCTOR  </li>
+										<li>PRESCRIBTION</li>
+										<li>MEDICAL HISTORY </li>
+                                    </ul>
+                                </div>
+                                <div class="pricing-btn">
+                                    <a href="#" class="btn">UHN-CARESPHERE <i class="fas fa-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-12">
+                            <div class="pricing-box text-center mb-60" >
+                                 <div class="pricing-head">                                  
+                                    <h4>Admin Module</h4>
+                                    <div class="price-count mb-30">
+                                       <h2>Properties</h2>
+                                    </div>
+                                    <img src="{% static 'User/img/icon/pr-icon03.png' %}" alt="pricon">
+                                </div>
+                                <div class="pricing-body mb-40 text-left">
+                                    <p>The admin module has the Properties like.</p>
+									<ul>
+										<li>doctor validation/verification</li>
+										<li>appoimntment scheduling </li>
+										<li>PRESCRIBTION CHECKING</li>
+										<li>hospital verification/validation</li>
+								
+									</ul>
+                                </div>
+                                <div class="pricing-btn">
+                                    <a href="#" class="btn">UHN-CARESPHERE <i class="fas fa-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- detailed-area-end -->
+			
+   
+            <div class="brand-area" style="background-image:url('{% static "User/img/an-bg/an-bg12.png" %}'); background-size: cover;background-repeat: no-repeat;">
+                <div class="container">
+                    <div class="row brand-active">
+                        <div class="col-xl-2">
+                            <div class="single-brand">
+                                <img src="{% static 'User/img/brand/c-logo.png' %}" alt="img">
+                            </div>
+                        </div>
+                        <div class="col-xl-2">
+                            <div class="single-brand active">
+                                  <img src="{% static 'User/img/brand/c-logo02.png' %}" alt="img">
+                            </div>
+                        </div>
+                        <div class="col-xl-2">
+                            <div class="single-brand">
+                                  <img src="{% static 'User/img/brand/c-logo03.png' %}" alt="img">
+                            </div>
+                        </div>
+                        <div class="col-xl-2">
+                            <div class="single-brand">
+                                  <img src="{% static 'User/img/brand/c-logo04.png' %}" alt="img">
+                            </div>
+                        </div>
+                        <div class="col-xl-2">
+                            <div class="single-brand">
+                                  <img src="{% static 'User/img/brand/c-logo.png' %}" alt="img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- brand-area-end -->
+        </main>    
+        <!-- main-area-end -->
+        <!-- footer -->
+        <footer class="footer-bg footer-p" >
+            <div class="overly"><img src="{% static 'User/img/an-bg/footer-bg.png' %}" alt="rest"></div>
+            <div class="footer-top pb-30" style="background-color: #ECF1FA;">
+                <div class="container">
+                    <div class="row justify-content-between">
+                        
+                        <div class="col-xl-3 col-lg-3 col-sm-6">
+                            <div class="footer-widget mb-30">
+                                <div class="flog mb-35">
+                                    <a href="#"><img src="{% static 'User/img/logo/logo.png' %}" alt="logo"></a>
+                                </div>
+                                <div class="footer-text mb-20">
+                                    <p>The UHN-CARESPHERE is an innovative web-based application designed to revolutionize patient health record management through a centralized database system</p>
+                                </div>
+                                <div class="footer-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-sm-6">
+                            <div class="footer-widget mb-30">
+                                <div class="f-widget-title">
+                                    <h5>Our Links</h5>
+                                </div>
+                                <div class="footer-link">
+                                    <ul>                                        
+										<li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                                        <li><a href="#"><i class="fas fa-chevron-right"></i> Career</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-sm-6">
+                            <div class="footer-widget mb-30">
+                                <div class="f-widget-title">
+                                    <h5>Other Links</h5>
+                                </div>
+                                <div class="footer-link">
+                                    <ul>
+                                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>  
+                        <div class="col-xl-3 col-lg-3 col-sm-6">
+                            <div class="footer-widget mb-30">
+                                <div class="f-widget-title">
+                                    <h5>Contact Us</h5>
+                                </div>
+                                <div class="footer-link">
+                                    <div class="f-contact">
+                                    <ul>
+                                    <li>
+                                        <i class="icon dripicons-phone"></i>
+                                        <span>+9113456897<br>+9113456897</span>
+                                    </li>
+                                    <li>
+                                        <i class="icon dripicons-mail"></i>
+                                         <span><a href="mailto:info@example.com">UHN-CARESPHERE@gmail.com</a><br><a href="mailto:sale@example.com">UHN-CARESPHERE@gmail.com</a></span>
+                                    </li>
+                                    <li>
+                                      <i class="fal fa-map-marker-alt"></i>
+                                         <span>uit MUKUTHALA<br>kollam kochhi </span>
+                                    </li>
+                                </ul>
+                                    
+                                    </div>
+                                   </div>
+                            </div>
+                        </div>
+                        </div>
+                </div>
+            </div>
+            <div class="copyright-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="copyright-text text-center">
+                                <p>&copy;ALL RIGHT RESERVERED BY UHN-CARESPHERE.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- footer-end -->
+          <!-- JS here -->
+        	<!-- JS here -->
+        <script src="{% static 'User/js/vendor/modernizr-3.5.0.min.js' %}"></script>

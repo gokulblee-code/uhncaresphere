@@ -1,0 +1,56 @@
+{% extends 'admin_header.html' %}
+{% block content %}
+
+<table id="basic-datatables" class="display table table-striped table-hover"  >  
+    <thead>
+        <tr>
+            <th>NAME</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>DOB</th>
+            <th>Specialization</th>
+            <th>Hospitals</th>
+            <th>Experience</th>
+            <th>Qualification</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.Name }}</td>
+            <td>{{ doctor.Gender }}</td>
+            <td>{{ doctor.Address }}</td>
+            <td>{{ doctor.Dob }}</td>
+            <td>{{ doctor.Specialization }}</td>
+            <td>{{ doctor.Hospitals }}</td>
+            <td>{{ doctor.Experience }}</td>
+            <td>{{ doctor.Qualification }}</td>
+            <td>{{ doctor.Contact }}</td>
+            <td>{{ doctor.loginid.email }}</td>
+            
+         <td>
+    {% if doctor.loginid.login_status == 1 %}
+        Approved
+    {% else %}
+        <a href="{% url 'doctorApprove' doctor.loginid.id %}">Approve</a>
+    {% endif %}
+
+ |  
+
+    {% if doctor.loginid.login_status == 2 %}
+        Rejected
+    {% else %}
+        <a href="{% url 'doctorReject' doctor.loginid.id %}">Reject</a>
+    {% endif %}
+</td>
+
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock %}
